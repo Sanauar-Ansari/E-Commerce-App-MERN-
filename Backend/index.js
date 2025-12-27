@@ -37,9 +37,8 @@ app.use("/api/payment", paymentRoutes);
 
 
 
-app.get("/",(req,res)=>{
-    res.send("welcome to ecomm")
-})
+
+
 
 
 const port=process.env.PORT || 3000;

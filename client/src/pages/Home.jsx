@@ -17,6 +17,7 @@ const Home = () => {
 
         const fetchProduct=async()=>{
           const res=await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/product/fetch-product`, {withCredentials: true})
+          // console.log(res)
           setProduct(res?.data?.products)
         }
       fetchProduct();

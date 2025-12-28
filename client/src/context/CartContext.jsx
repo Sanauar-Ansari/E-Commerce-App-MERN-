@@ -7,21 +7,53 @@ export const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
+  const [isAuth, setIsAuth] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  // console.log(isAuth,loading,"isAuth and loading")
 
   // Load cart from backend on refresh
+  // useEffect(() => {
+  //   checkAuth();
+  //   loadCartFromDB();
+  // }, []);
   useEffect(() => {
+  checkAuth();
+}, []);
+
+useEffect(() => {
+  if (isAuth) {
     loadCartFromDB();
-  }, []);
+  }
+}, [isAuth]);
+
+
+
+
+    const checkAuth = async () => {
+    try {
+    const res=  await axios.get(
+        `${import.meta.env.VITE_BACKEND_URL}/api/user/check-auth`,
+        { withCredentials: true }
+      );
+      // console.log(res,"res at contextAPI")
+      setIsAuth(true);
+    } catch {
+      setIsAuth(false);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const loadCartFromDB = async () => {
     try {
       const res = await axios.get(
-        `${import.meta.env.VITE_BACKEND_URL}/api/cart/get-cart`,    { withCredentials: true }
+        `${import.meta.env.VITE_BACKEND_URL}/api/cart/get-cart`, { withCredentials: true }
       );
       // console.log(res,"response at cart ")
       setCart(res.data);
     } catch (err) {
-      console.log("Cart fetch failed", err);
+      // console.log("Cart fetch failed", err);
     }
   };
 
@@ -69,7 +101,7 @@ export const CartProvider = ({ children }) => {
 
   return (
     <CartContext.Provider
-      value={{ cart, addToCart, updateQty, removeFromCart }}
+      value={{ cart, addToCart, updateQty, removeFromCart,isAuth, setIsAuth, loading }}
     >
       {children}
     </CartContext.Provider>

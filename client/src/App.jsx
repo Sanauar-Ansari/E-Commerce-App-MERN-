@@ -1,6 +1,4 @@
-
 import './App.css'
-
 import {BrowserRouter,Routes,Route, Navigate} from "react-router-dom"
 import Navbar from './components/Navbar'
 import Home from './pages/Home'
@@ -15,27 +13,21 @@ import PaymentSuccess from './pages/PaymentSuccess';
 import AllProductReport from './pages/AllProductReport';
 import OrderedReportForUser from './pages/OrderedReportForUser';
 import OrederdReportForAllUser from './pages/OrederdReportForAllUser';
+import { CartContext } from './context/CartContext';
+import { useContext } from 'react';
 function App() {
-  const token = localStorage.getItem("token");
-
+  const { isAuth } = useContext(CartContext);
   return (
     <>
     <BrowserRouter>
-      {token ?   <Navbar /> : null}
+      {isAuth && <Navbar />}
     <Routes>
-      {
-        !token && (
-            <>
-              <Route path="/login" element={<Login />} />
-               <Route path="/signup" element={<Signup />} />
-              <Route path="/" element={<Login />} />
-              <Route path="*" element={<Navigate to="/login"/>} /> 
-            </>
-        )
-      }
+      
+        {/* Public Routes */}
+        <Route path="/login" element={isAuth ? <Navigate to="/" /> : <Login />} />
+        <Route path="/signup" element={isAuth ? <Navigate to="/" /> : <Signup />} />
+        {/* Protected Routes */}
       <Route element={<ProtectedRoute/>}>
-        <Route path='/login' element={<Navigate to="/" />}/>
-        <Route path='/signup' element={<Navigate to="/" />}/>
         <Route path='/' element={<Home/>}/>
         <Route path='/product' element={<ProductCard/>}/>
         <Route path='/cart' element={<Cart/>}/>

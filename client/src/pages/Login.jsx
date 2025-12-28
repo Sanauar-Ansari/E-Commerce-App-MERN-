@@ -21,14 +21,14 @@ const Login = () => {
         formData,
       { withCredentials: true }
       );
-     console.log(res,"res.data in login")
-      if (res.data.success) {
-        localStorage.setItem("token", res.data.token);
+    //  console.log(res,"res.data in login")
+      if (res?.data?.success) {
+        // localStorage.setItem("token", res.data.token);
         alert(res.data.message);
         window.location.reload();
         navigate("/");
       } else {
-        alert(res.data.message || "Login failed");
+        alert(res?.data?.message || "Login failed");
       }
     } catch (error) {
       console.log(error);

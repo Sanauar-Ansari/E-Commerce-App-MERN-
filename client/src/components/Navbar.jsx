@@ -1,19 +1,30 @@
 import React, { useContext } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CartContext } from '../context/CartContext';
-
+import axios from "axios";
 const Navbar = () => {
-        const [open, setOpen] = React.useState(false)
+const [open, setOpen] = React.useState(false)
 const navigate=useNavigate();
-  const { cart } = useContext(CartContext);
+const { cart ,isAuth, setIsAuth } = useContext(CartContext);
 
-
-
-const handleLogout=()=>{
-  const token = localStorage.getItem("token");
-  localStorage.removeItem("token");
-   window.location.reload();
-}
+//   if (!isAuth) return null; // FULLY HIDDEN
+    const handleLogout = async () => {
+    await axios.post(
+      `${import.meta.env.VITE_BACKEND_URL}/api/user/logout`,
+      {},
+      { withCredentials: true }
+    );
+    setIsAuth(false);
+    navigate("/login");
+  };
+// const handleLogout=()=>{
+// axios.post(
+//   `${import.meta.env.VITE_BACKEND_URL}/api/user/logout`,
+//   {},
+//   { withCredentials: true }
+// );
+//    window.location.reload();
+// }
   return (
        <nav className="flex items-center justify-between px-6 md:px-16 lg:px-24 xl:px-32 py-4 border-b border-gray-300 bg-white relative transition-all">
 
